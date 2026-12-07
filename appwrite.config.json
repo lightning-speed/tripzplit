@@ -1,0 +1,22 @@
+{
+	"projectId": "tripzplit",
+	"sites": [
+		{
+			"$id": "tripzsplit",
+			"name": "tripzplit",
+			"framework": "sveltekit",
+			"adapter": "ssr",
+			"buildRuntime": "node-22",
+			"installCommand": "npm install",
+			"buildCommand": "npm run build",
+			"outputDirectory": "./build",
+			"fallbackFile": "",
+			"buildSpecification": "s-2vcpu-2gb",
+			"runtimeSpecification": "s-0.5vcpu-512mb",
+			"deploymentRetention": 0,
+			"timeout": 30,
+			"logging": true,
+			"path": "."
+		}
+	]
+}
