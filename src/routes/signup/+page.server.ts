@@ -1,6 +1,6 @@
 import { isRedirect, redirect } from '@sveltejs/kit';
 import { signupSchema } from '#lib/domain/schemas';
-import { signUpWithEmail } from '#lib/server/auth';
+import { signUpWithEmail, startGuestSession } from '#lib/server/auth';
 import { failure, parseAction, textValue, type ActionValues } from '#lib/server/form';
 import { safeNext } from '#lib/server/guards';
 import { setFlash } from '#lib/server/flash';
@@ -15,7 +15,7 @@ export const load: PageServerLoad = ({ locals, url }) => {
 };
 
 export const actions: Actions = {
-	default: async ({ request, cookies, getClientAddress }) => {
+	signup: async ({ request, cookies, getClientAddress }) => {
 		let values: ActionValues = {};
 		try {
 			const parsed = await parseAction(signupSchema, request);
@@ -42,6 +42,21 @@ export const actions: Actions = {
 				email: textValue(values.email),
 				next: textValue(values.next)
 			});
+		}
+	},
+
+	guest: async ({ cookies, url }) => {
+		try {
+			const session = await startGuestSession();
+			setSessionCookies(cookies, session);
+			setFlash(cookies, {
+				type: 'success',
+				message: 'You are browsing as a guest. Your trips live on this browser session.'
+			});
+			redirect(303, safeNext(url.searchParams.get('next'), '/app/new'));
+		} catch (error) {
+			if (isRedirect(error)) throw error;
+			return failure(error);
 		}
 	}
 };

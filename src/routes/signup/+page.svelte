@@ -33,6 +33,7 @@
 
 	<form
 		method="POST"
+		action="?/signup"
 		class="stack-sm"
 		use:enhance={() => {
 			busy = true;
@@ -94,7 +95,36 @@
 		</button>
 	</form>
 
+	<div class="or"><span>or</span></div>
+
+	<form method="POST" action="?/guest">
+		<button class="btn ghost full" type="submit">Continue as guest</button>
+	</form>
+	<p class="small muted">Guest trips last seven days on this browser.</p>
+
 	<p class="small muted">
 		Already have an account? <a href={loginHref}>Sign in</a>
 	</p>
 </AuthLayout>
+
+<style>
+	.full {
+		width: 100%;
+	}
+
+	.or {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		color: var(--t3);
+		font-size: 0.72rem;
+	}
+
+	.or::before,
+	.or::after {
+		content: '';
+		height: 1px;
+		flex: 1;
+		background: var(--line);
+	}
+</style>

@@ -89,7 +89,7 @@
 	<div class="or"><span>or</span></div>
 
 	<form method="POST" action="?/guest">
-		<button class="btn ghost full" type="submit">Continue as a guest</button>
+		<button class="btn ghost full" type="submit">Continue as guest</button>
 	</form>
 	<p class="small muted">Guest trips last seven days on this browser.</p>
 

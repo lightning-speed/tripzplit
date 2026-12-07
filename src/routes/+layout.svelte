@@ -98,8 +98,8 @@
 					<span>{data.user.name || 'Traveller'}</span>
 				</a>
 				<form method="POST" action="/logout" class="inline-form" onsubmit={handleLogout}>
-					<button class="nav-link icon-only" type="submit" aria-label="Sign out" title="Sign out">
-						<Icon name="logout" size={18} />
+					<button class="nav-link nav-signout" type="submit" aria-label="Sign out" title="Sign out">
+						<span>Sign Out</span><Icon name="logout" size={17} />
 					</button>
 				</form>
 			{:else}
@@ -160,10 +160,23 @@
 		margin: 0;
 	}
 
-	.nav-link.icon-only {
+	.nav-link.nav-signout {
 		border: 0;
 		background: transparent;
+		color: var(--bad);
+		font-family: inherit;
 		cursor: pointer;
+	}
+
+	/* Laptops and desktops show the exit icon only; phones add the label so the
+	   control is obvious inside the dropdown menu. */
+	.nav-link.nav-signout span {
+		display: none;
+	}
+
+	.nav-link.nav-signout:hover {
+		background: var(--bad-tint);
+		color: var(--bad);
 	}
 
 	.nav-sep {
@@ -259,6 +272,10 @@
 
 		.main-nav > .inline-form {
 			order: 4;
+		}
+
+		.nav-link.nav-signout span {
+			display: inline;
 		}
 
 		.menu-toggle {
