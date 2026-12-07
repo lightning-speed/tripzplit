@@ -3,7 +3,7 @@
 Plan a multi-stop trip, split shared costs, and settle the group in fewer payments — even when someone joins late or leaves early.
 
 **Live app:** <https://6b16c1c00006b5600d95.appwrite.network>  
-**One-click demo:** <https://6b16c1c00006b5600d95.appwrite.network/demo> (no signup)  
+**Demo (no signup):** <https://6b16c1c00006b5600d95.appwrite.network/demo>  
 **Health check:** <https://6b16c1c00006b5600d95.appwrite.network/api/health>
 
 The demo clones the verified Rajasthan scenario for each visitor and makes the visitor **Aman**, the trip admin. All amounts, shares and settlement numbers match the worked example below; only the calendar dates move so the demo is always mid-trip.
