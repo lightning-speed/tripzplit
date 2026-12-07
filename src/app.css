@@ -657,16 +657,21 @@ svg {
 	bottom: calc(20px + env(safe-area-inset-bottom));
 	z-index: 90;
 	transform: translateX(-50%);
+	/* Without an explicit width a fixed box anchored at left:50% shrink-wraps to
+	   the half-viewport left of the anchor, which squeezes the toast on phones. */
+	width: max-content;
+	max-width: min(92vw, 560px);
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	max-width: min(92vw, 560px);
 	padding: 12px 16px;
 	border-radius: 15px;
 	background: var(--t1);
 	color: var(--bg);
 	font-size: 0.88rem;
 	font-weight: 600;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
 	box-shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.5);
 	animation: toast-in 0.32s var(--spr);
 }
