@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+	<title id="title">tripzplit pixel app icon</title>
+	<!-- Every square sits on a 4px grid, so the icon stays crisp at any size. -->
+	<path fill="#30132f" d="M0 0h64v64H0z" />
+	<path fill="#1d0c1c" d="M0 0h4v4H0zm60 0h4v4h-4zM0 60h4v4H0zm60 0h4v4h-4z" />
+
+	<!-- Route pins around the suitcase. -->
+	<path fill="#a5831d" d="M8 12h4v4H8zm44 36h4v4h-4z" />
+	<path fill="#fffdf9" d="M9 13h2v2H9zm43 36h2v2h-2z" />
+
+	<!-- Handle. -->
+	<path fill="#fffdf9" d="M24 8h16v4H24zM20 12h4v8h-4zm20 0h4v8h-4z" />
+	<path fill="#57205c" d="M24 12h16v4H24z" />
+
+	<!-- Suitcase shell and split interior. -->
+	<path fill="#fffdf9" d="M12 20h40v32H12z" />
+	<path fill="#30132f" d="M16 24h32v24H16z" />
+	<path fill="#57205c" d="M16 24h16v24H16z" />
+	<path fill="#9d259d" d="M32 24h16v24H32z" />
+
+	<!-- The gold staircase is the bill being split down the middle. -->
+	<path fill="#a5831d" d="M32 24h4v4h-4zm-4 4h4v4h-4zm0 4h4v4h-4zm-4 4h4v4h-4zm0 4h4v4h-4zm-4 4h4v4h-4z" />
+	<path fill="#fffdf9" d="M20 24h4v4h-4zm24 0h4v4h-4zM16 48h8v4h-8zm24 0h8v4h-8z" />
+</svg>

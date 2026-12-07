@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Sample tripzplit trip with a route and settlement list">
+	<defs>
+		<linearGradient id="desert" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#f6ead9"/>
+			<stop offset="0.55" stop-color="#f1ddc4"/>
+			<stop offset="1" stop-color="#e7c9a9"/>
+		</linearGradient>
+		<linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#fffdf9"/>
+			<stop offset="1" stop-color="#fbf6ee"/>
+		</linearGradient>
+		<linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#57205c"/>
+			<stop offset="1" stop-color="#9d259d"/>
+		</linearGradient>
+		<filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+			<feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#5d4630" flood-opacity="0.18"/>
+		</filter>
+		<filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+			<feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#5d4630" flood-opacity="0.12"/>
+		</filter>
+	</defs>
+
+	<rect width="1200" height="900" fill="#f8f2e9"/>
+	<circle cx="1040" cy="110" r="210" fill="#f2ddc6" opacity="0.7"/>
+	<circle cx="120" cy="800" r="180" fill="#ead9c8" opacity="0.55"/>
+	<path d="M40 720c180-60 260 40 420-20s280-20 440 30" fill="none" stroke="#d9c4ac" stroke-width="2" stroke-dasharray="6 10"/>
+
+	<g filter="url(#shadow)">
+		<rect x="110" y="88" width="980" height="724" rx="42" fill="url(#card)"/>
+
+		<!-- header -->
+		<g transform="translate(154 132)">
+			<rect width="52" height="52" rx="16" fill="url(#accent)"/>
+			<path d="M34 13 25 39l-26 9 9-26Z" fill="#f6ead9"/>
+			<circle cx="26" cy="26" r="3" fill="#57205c"/>
+		</g>
+		<text x="224" y="152" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="13" font-weight="700" letter-spacing="2.2" fill="#9a6a4f">SIX DAYS · RAJASTHAN</text>
+		<text x="224" y="186" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#30132f">Rajasthan Trip</text>
+		<g transform="translate(884 132)">
+			<rect width="166" height="38" rx="19" fill="#e9f2ec"/>
+			<circle cx="21" cy="19" r="4" fill="#2c7a58"/>
+			<text x="36" y="24" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#2c6a4e">Active trip</text>
+		</g>
+
+		<line x1="154" y1="216" x2="1046" y2="216" stroke="#ecdfd0" stroke-width="2"/>
+
+		<!-- route card -->
+		<g>
+			<rect x="154" y="248" width="540" height="288" rx="26" fill="#fdf9f2" stroke="#efe2d3" stroke-width="2"/>
+			<text x="186" y="288" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="12" font-weight="700" letter-spacing="1.8" fill="#9a7a60">ROUTE</text>
+
+			<path d="M214 350c40 66 88-52 132 4s88 62 128 4 82-44 128-6" fill="none" stroke="#d6bfa8" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+
+			<g font-family="'Trebuchet MS', 'Segoe UI', sans-serif" text-anchor="middle">
+				<circle cx="214" cy="350" r="13" fill="#57205c"/>
+				<circle cx="214" cy="350" r="5" fill="#f6ead9"/>
+				<text x="214" y="392" font-size="14" font-weight="700" fill="#30132f">Delhi</text>
+
+				<circle cx="346" cy="354" r="13" fill="#c96f4a"/>
+				<circle cx="346" cy="354" r="5" fill="#f8f2e9"/>
+				<text x="346" y="396" font-size="14" font-weight="700" fill="#30132f">Jaipur</text>
+
+				<circle cx="474" cy="358" r="13" fill="#c96f4a" opacity="0.85"/>
+				<circle cx="474" cy="358" r="5" fill="#f8f2e9"/>
+				<text x="474" y="400" font-size="14" font-weight="700" fill="#30132f">Ajmer</text>
+
+				<circle cx="602" cy="352" r="13" fill="#c96f4a" opacity="0.7"/>
+				<circle cx="602" cy="352" r="5" fill="#f8f2e9"/>
+				<text x="602" y="394" font-size="14" font-weight="700" fill="#30132f">Udaipur</text>
+			</g>
+
+			<g transform="translate(186 446)">
+				<circle cx="18" cy="18" r="18" fill="#f0d7c0"/>
+				<text x="18" y="24" text-anchor="middle" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#7a4126">A</text>
+				<circle cx="52" cy="18" r="18" fill="#dce5ef" stroke="#fffdf9" stroke-width="3"/>
+				<text x="52" y="24" text-anchor="middle" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#35506e">R</text>
+				<circle cx="82" cy="18" r="18" fill="#e3e9d8" stroke="#fffdf9" stroke-width="3"/>
+				<text x="82" y="24" text-anchor="middle" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#4a5a30">K</text>
+				<circle cx="112" cy="18" r="18" fill="#e8dfee" stroke="#fffdf9" stroke-width="3"/>
+				<text x="112" y="24" text-anchor="middle" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#5a3d6b">N</text>
+				<text x="144" y="24" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#8a7663">4 travellers</text>
+			</g>
+
+			<g transform="translate(186 490)">
+				<rect width="168" height="30" rx="15" fill="#f5e9dc"/>
+				<text x="18" y="20" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9a6a4f">3 stops added</text>
+			</g>
+		</g>
+
+		<!-- settlement list -->
+		<g>
+			<rect x="726" y="248" width="320" height="288" rx="26" fill="#57205c"/>
+			<text x="758" y="288" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="12" font-weight="700" letter-spacing="1.8" fill="#e7c9e8">SETTLEMENT</text>
+			<text x="758" y="316" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700" fill="#fffdf9">3 payments</text>
+
+			<g font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="13" fill="#f0edf9">
+				<line x1="758" y1="344" x2="1014" y2="344" stroke="#5a538f" stroke-width="1.5"/>
+				<text x="758" y="376" font-weight="600">Karan → Aman</text>
+				<text x="1014" y="376" text-anchor="end" font-weight="700">₹2,900</text>
+				<line x1="758" y1="392" x2="1014" y2="392" stroke="#6b2a6b" stroke-width="1.5"/>
+				<text x="758" y="424" font-weight="600">Riya → Aman</text>
+				<text x="1014" y="424" text-anchor="end" font-weight="700">₹1,700</text>
+				<line x1="758" y1="440" x2="1014" y2="440" stroke="#6b2a6b" stroke-width="1.5"/>
+				<text x="758" y="472" font-weight="600">Neha → Aman</text>
+				<text x="1014" y="472" text-anchor="end" font-weight="700">₹300</text>
+			</g>
+			<g transform="translate(758 492)">
+				<circle cx="8" cy="8" r="8" fill="#79b79a"/>
+				<text x="24" y="13" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#e7c9e8">Everyone ends at zero</text>
+			</g>
+		</g>
+
+		<!-- bottom summary -->
+		<g>
+			<rect x="154" y="570" width="260" height="190" rx="26" fill="#fdf9f2" stroke="#efe2d3" stroke-width="2"/>
+			<text x="186" y="610" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="12" font-weight="700" letter-spacing="1.8" fill="#9a7a60">TOTAL</text>
+			<text x="186" y="662" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" fill="#30132f">₹12,600</text>
+			<text x="186" y="692" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="13" fill="#8a7663">3 shared expenses</text>
+			<g transform="translate(186 714)">
+				<rect width="176" height="28" rx="14" fill="#e9f2ec"/>
+				<text x="16" y="19" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#2c6a4e">7 debts → 3 payments</text>
+			</g>
+		</g>
+
+		<!-- category card -->
+		<g>
+			<rect x="440" y="570" width="606" height="190" rx="26" fill="#fdf9f2" stroke="#efe2d3" stroke-width="2"/>
+			<text x="472" y="610" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="12" font-weight="700" letter-spacing="1.8" fill="#9a7a60">SPENDING</text>
+
+			<g transform="translate(486 646)">
+				<circle cx="54" cy="54" r="54" fill="#efe2d3"/>
+				<path d="M54 54 V0 A54 54 0 0 1 105 72 Z" fill="#c96f4a"/>
+				<path d="M54 54 L105 72 A54 54 0 0 1 30 102 Z" fill="#9d259d"/>
+				<path d="M54 54 L30 102 A54 54 0 0 1 54 0 Z" fill="#57205c"/>
+				<circle cx="54" cy="54" r="26" fill="#fdf9f2"/>
+				<text x="54" y="59" text-anchor="middle" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#8a7663">INR</text>
+			</g>
+
+			<g font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="14" fill="#5d5044">
+				<circle cx="628" cy="666" r="6" fill="#57205c"/>
+				<text x="646" y="671" font-weight="600">Stay</text>
+				<text x="1014" y="671" text-anchor="end" font-weight="700" fill="#30132f">₹9,000</text>
+
+				<circle cx="628" cy="702" r="6" fill="#9d259d"/>
+				<text x="646" y="707" font-weight="600">Food</text>
+				<text x="1014" y="707" text-anchor="end" font-weight="700" fill="#30132f">₹2,400</text>
+
+				<circle cx="628" cy="738" r="6" fill="#c96f4a"/>
+				<text x="646" y="743" font-weight="600">Transport</text>
+				<text x="1014" y="743" text-anchor="end" font-weight="700" fill="#30132f">₹1,200</text>
+			</g>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,17 @@
+{
+	"name": "tripzplit — plan the trip, split the bill",
+	"short_name": "tripzplit",
+	"description": "Collaborative trip planning with fair expense splits and minimal settlement.",
+	"start_url": "/",
+	"display": "standalone",
+	"background_color": "#f6eef6",
+	"theme_color": "#f6eef6",
+	"icons": [
+		{
+			"src": "/app-icon.svg",
+			"sizes": "any",
+			"type": "image/svg+xml",
+			"purpose": "any maskable"
+		}
+	]
+}
