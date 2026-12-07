@@ -60,10 +60,10 @@
 	<div class="trip-aside">
 		{#if data.trip.status === 'active'}
 			<div class="action-btn-row">
-				<a class="btn" href={`/app/${data.trip.id}/expenses/new`}>
+				<a class="btn trip-add" href={`/app/${data.trip.id}/expenses/new`}>
 					<Icon name="plus" size={16} /> Add Expense
 				</a>
-				<a class="btn sec" href={`/app/${data.trip.id}/members`}>
+				<a class="btn sec trip-invite" href={`/app/${data.trip.id}/members`}>
 					<Icon name="link" size={16} /> Invite
 				</a>
 			</div>
@@ -268,12 +268,38 @@
 
 	@media (max-width: 760px) {
 		.trip-head {
-			padding-block: 18px 12px;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
 			align-items: center;
+			column-gap: 12px;
+			row-gap: 0;
+			padding-block: 18px 12px;
 		}
+		/* Unwrap the title and aside wrappers so each line can be placed on the
+		   grid. Both actions move to one row below the title and the route. */
+		.trip-title,
 		.trip-aside {
-			margin-left: auto;
-			align-items: flex-end;
+			display: contents;
+		}
+		.back {
+			grid-column: 1;
+			grid-row: 1;
+			justify-self: start;
+		}
+		.title-row {
+			grid-column: 1;
+			grid-row: 2;
+		}
+		.trip-sub {
+			grid-column: 1;
+			grid-row: 3;
+		}
+		.action-btn-row {
+			grid-column: 1 / -1;
+			grid-row: 4;
+			display: flex;
+			justify-content: space-between;
+			margin-top: 10px;
 		}
 		.trip-meta {
 			display: none;

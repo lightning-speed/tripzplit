@@ -71,7 +71,7 @@
 		<nav class="main-nav" class:open={menuOpen} id="main-menu" aria-label="Main">
 			{#if data.user}
 				<a
-					class="nav-link"
+					class="nav-link nav-dashboard"
 					href="/app"
 					aria-current={page.url.pathname === '/app' ? 'page' : undefined}
 				>
@@ -92,7 +92,7 @@
 					<Icon name="link" size={17} /><span>Join</span>
 				</a>
 				<span class="nav-sep" aria-hidden="true"></span>
-				<ThemeToggle />
+				<span class="nav-theme"><ThemeToggle /></span>
 				<a class="nav-user" href="/app/settings" aria-label="Account settings">
 					<Avatar name={data.user.name || 'Traveller'} size="sm" />
 					<span>{data.user.name || 'Traveller'}</span>
@@ -104,7 +104,7 @@
 				</form>
 			{:else}
 				<a class="nav-link" href="/join"><Icon name="link" size={17} /><span>Join a trip</span></a>
-				<ThemeToggle />
+				<span class="nav-theme"><ThemeToggle /></span>
 				<a class="nav-link" href="/login">Sign in</a>
 				<a class="btn sm" href="/signup">Get started</a>
 			{/if}
@@ -173,6 +173,11 @@
 		margin-inline: 4px;
 	}
 
+	.nav-theme {
+		display: inline-flex;
+		align-items: center;
+	}
+
 	.menu-toggle {
 		display: none;
 	}
@@ -232,6 +237,28 @@
 	@media (max-width: 760px) {
 		.nav-sep {
 			display: none;
+		}
+
+		.nav-theme {
+			display: none;
+		}
+
+		/* Phone menu order: profile first, then Dashboard, then the rest. */
+		.main-nav > .nav-user {
+			order: 1;
+		}
+
+		.main-nav > .nav-dashboard {
+			order: 2;
+		}
+
+		.main-nav > .nav-link:not(.nav-dashboard),
+		.main-nav > .btn.sm {
+			order: 3;
+		}
+
+		.main-nav > .inline-form {
+			order: 4;
 		}
 
 		.menu-toggle {

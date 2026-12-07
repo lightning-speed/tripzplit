@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import { onMount } from 'svelte';
 	import Icon from '#lib/ui/Icon.svelte';
+	import ThemeToggle from '#lib/ui/ThemeToggle.svelte';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -128,7 +129,14 @@
 
 		<section class="card stack-sm">
 			<h2>Appearance</h2>
-			<p class="muted small">Pick a colour pair. Theme mode is in the header.</p>
+			<p class="muted small">
+				Pick a colour pair and choose a theme. On phones the theme switch lives here instead of the
+				menu.
+			</p>
+			<div class="theme-mode-row">
+				<span class="label">Theme mode</span>
+				<ThemeToggle />
+			</div>
 			<div class="preset-row">
 				{#each presets as preset (preset.name)}
 					<button
@@ -214,6 +222,16 @@
 		display: flex;
 		gap: 8px;
 		flex-wrap: wrap;
+	}
+
+	.theme-mode-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding-bottom: 14px;
+		border-bottom: 1px solid var(--line);
+		margin-bottom: 2px;
 	}
 
 	.preset {
