@@ -103,8 +103,7 @@
 									{#if canEdit(expense)}
 										<details class="row-menu">
 											<summary aria-label={`Actions for ${expense.title}`}>
-												Manage{#if adminManaging(expense)}
-													<span>· admin</span>{/if}
+												Manage{#if adminManaging(expense)}<span>&nbsp;· admin</span>{/if}
 											</summary>
 											<div class="menu-body">
 												<a href={`/app/${w.trip.id}/expenses/${expense.id}`}>Edit</a>
