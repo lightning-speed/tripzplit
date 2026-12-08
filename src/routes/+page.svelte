@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Avatar from '#lib/ui/Avatar.svelte';
 	import FeatureShowcase from '#lib/ui/FeatureShowcase.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import type { PageProps } from './$types';
@@ -50,10 +51,10 @@
 			Delhi <span>→</span> Jaipur <span>→</span> Ajmer <span>→</span> Udaipur
 		</p>
 		<div class="preview-people">
-			<span class="avatar sm" style="--av-h: 10">A</span>
-			<span class="avatar sm" style="--av-h: 140">R</span>
-			<span class="avatar sm" style="--av-h: 240">K</span>
-			<span class="avatar sm" style="--av-h: 320">N</span>
+			<Avatar name="Aman" hue={10} size="sm" ring />
+			<Avatar name="Riya" hue={140} size="sm" ring />
+			<Avatar name="Karan" hue={240} size="sm" ring />
+			<Avatar name="Neha" hue={320} size="sm" ring />
 			<span class="preview-note">Neha joined on Day 4</span>
 		</div>
 		<div class="preview-settle">
@@ -194,11 +195,11 @@
 		margin-top: 4px;
 	}
 
-	.preview-people .avatar {
+	.preview-people :global(.avatar) {
 		margin-left: -8px;
 	}
 
-	.preview-people .avatar:first-child {
+	.preview-people :global(.avatar:first-child) {
 		margin-left: 0;
 	}
 
