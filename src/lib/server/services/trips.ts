@@ -300,10 +300,11 @@ export async function joinTrip(
 		throw new ForbiddenError('This trip has closed. Ask the admin to reopen it before joining.');
 	}
 
-	const existing = await store.members.findByTripUser(found.id, user.id);
+	const [existing, profile] = await Promise.all([
+		store.members.findByTripUser(found.id, user.id),
+		ensureProfile(store, user)
+	]);
 	if (existing) return { trip: found, member: existing };
-
-	const profile = await ensureProfile(store, user);
 	// Profile name is the source of truth so trip membership stays consistent.
 	const displayName = (
 		profile.displayName?.trim() ||

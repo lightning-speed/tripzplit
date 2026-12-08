@@ -74,9 +74,11 @@ export async function loadTripAccess(
 	tripId: string,
 	user: Actor
 ): Promise<TripAccess> {
-	const trip = await store.trips.get(tripId);
+	const [trip, members] = await Promise.all([
+		store.trips.get(tripId),
+		store.members.listByTrip(tripId)
+	]);
 	if (!trip) throw new NotFoundError('That trip no longer exists.');
-	const members = await store.members.listByTrip(tripId);
 	const member = members.find((candidate) => candidate.userId === user.id) ?? null;
 	if (!member) {
 		throw new ForbiddenError('You are not a member of this trip. Join with the code first.');

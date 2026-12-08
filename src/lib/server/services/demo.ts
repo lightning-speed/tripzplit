@@ -137,15 +137,17 @@ export async function createDemoTrip(store: DataStore, user: SessionUser): Promi
 						updatedAt: joinedAt
 					};
 				});
-				for (const member of members) await tx.members.create(member);
+				await Promise.all(members.map((member) => tx.members.create(member)));
 
 				const [firstPosition] = initialPositions();
 				const stops: Stop[] = STOPS.map((source) => {
 					let arriveAt = source.arriveAt ? shiftLocal(source.arriveAt, demoStart) : null;
 					let departAt = source.departAt ? shiftLocal(source.departAt, demoStart) : null;
 					// Keep the demo inside the -2/+2 day window.
-					if (arriveAt && arriveAt.slice(0, 10) > demoEnd) arriveAt = `${demoEnd}T${arriveAt.slice(11, 16)}`;
-					if (departAt && departAt.slice(0, 10) > demoEnd) departAt = `${demoEnd}T${departAt.slice(11, 16)}`;
+					if (arriveAt && arriveAt.slice(0, 10) > demoEnd)
+						arriveAt = `${demoEnd}T${arriveAt.slice(11, 16)}`;
+					if (departAt && departAt.slice(0, 10) > demoEnd)
+						departAt = `${demoEnd}T${departAt.slice(11, 16)}`;
 					const stayMinutes =
 						arriveAt && departAt
 							? Math.max(0, diffLocalMinutes(arriveAt, departAt))
@@ -165,7 +167,7 @@ export async function createDemoTrip(store: DataStore, user: SessionUser): Promi
 						updatedAt: now
 					};
 				});
-				for (const stop of stops) await tx.stops.create(stop);
+				await Promise.all(stops.map((stop) => tx.stops.create(stop)));
 
 				const expenses: Expense[] = EXPENSES.map((source, index) => ({
 					id: newRowId('ex'),
@@ -189,7 +191,7 @@ export async function createDemoTrip(store: DataStore, user: SessionUser): Promi
 					createdAt: `${addDays(demoStart, index)}T12:00:00.000Z`,
 					updatedAt: `${addDays(demoStart, index)}T12:00:00.000Z`
 				}));
-				for (const expense of expenses) await tx.expenses.create(expense);
+				await Promise.all(expenses.map((expense) => tx.expenses.create(expense)));
 
 				const at = (days: number, hour: number) =>
 					`${addDays(demoStart, days)}T${String(hour).padStart(2, '0')}:00:00.000Z`;
