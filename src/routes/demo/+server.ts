@@ -22,8 +22,17 @@ function clientKey(getClientAddress: () => string): string {
  * needs POST. Render a tiny confirm page so the link in the README and in chats
  * lands somewhere useful instead of a 405, and so a crawler cannot create trips.
  */
+function escapeHtml(value: string): string {
+	return value
+		.replaceAll('&', '&amp;')
+		.replaceAll('<', '&lt;')
+		.replaceAll('>', '&gt;')
+		.replaceAll('"', '&quot;')
+		.replaceAll("'", '&#39;');
+}
+
 export const GET: RequestHandler = () => {
-	const appName = getServerConfig().appName;
+	const appName = escapeHtml(getServerConfig().appName);
 	const html = `<!doctype html>
 <html lang="en">
 <head>

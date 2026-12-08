@@ -1,0 +1,26 @@
+# Never upload secrets or local artifacts to Appwrite deployments.
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Dependencies/build output (rebuilt on Appwrite)
+node_modules
+.svelte-kit
+build
+.output
+.vercel
+.netlify
+.wrangler
+.cloudflare
+
+# OS/editor/local material
+.DS_Store
+Thumbs.db
+.idea
+.vscode
+ref_res
+test-results
+
+# Git metadata
+.git

@@ -6,7 +6,16 @@ Plan a multi-stop trip, split shared costs, and settle the group in fewer paymen
 **Demo (no signup):** <https://6b16c1c00006b5600d95.appwrite.network/demo>  
 **Health check:** <https://6b16c1c00006b5600d95.appwrite.network/api/health>
 
-The demo clones the verified Rajasthan scenario for each visitor and makes the visitor **Aman**, the trip admin. All amounts, shares and settlement numbers match the worked example below; only the calendar dates move so the demo is always mid-trip.
+The demo clones the verified Rajasthan scenario for each visitor and makes the visitor **Aman**, the trip admin. All amounts, shares and settlement numbers match the worked example below; the calendar window shifts around the current date so the demo is always in progress.
+
+## At a glance
+
+- **Stack:** SvelteKit 2 + Svelte 5 + TypeScript (strict), Appwrite (Auth + TablesDB), deployed on Appwrite Sites.
+- **Money correctness:** integer minor-unit arithmetic, persisted share snapshots, server-side validation, zero-sum checks, deterministic settlement.
+- **Hard cases handled:** late joiners/leavers (calendar-day, trip timezone), admin override with audit flag, stale-version conflicts (409), idempotent create/retry, closed-trip immutability.
+- **Demo:** one-click guest demo at `/demo` (no signup) with the verified Rajasthan scenario.
+- **Quality:** `svelte-check` clean, 208 automated tests, lint/format checks, `/api/health` for live backend status.
+- **Security:** server-only Appwrite key, signed httpOnly session cookies, server-side role checks, rate limits, audit trail, `.env` never committed.
 
 ---
 
@@ -257,6 +266,14 @@ npm run seed          # optional standalone QA/demo trip
 npm run dev           # http://localhost:5173
 ```
 
+### Production checklist
+
+- Set `SESSION_SECRET` to a long random value (do not rely on API-key fallback).
+- Keep `APPWRITE_API_KEY` server-only; never expose it as a `PUBLIC_` variable.
+- Configure Appwrite environment variables in the deployment; do not bundle `.env`.
+- Use `.appwriteignore` (included) when deploying with `--code .`.
+- Verify after deploy: `/` returns 200 and `/api/health` reports `status: ok`.
+
 ### Verify
 
 ```sh
@@ -309,7 +326,7 @@ npx appwrite sites create-deployment \
 - **Headers.** `nosniff`, `DENY` framing, strict referrer policy, same-origin opener policy, restrictive permissions policy, and HSTS in production.
 - **Audit trail.** Appwrite row changes are recorded in `activity` with before/after JSON. Historical actor names are intentionally preserved.
 - **No RLS.** Appwrite row-level permissions are disabled; the database is accessed only through the server with a privileged key. The BFF enforces membership and roles. This keeps one policy layer, but a leaked server key would expose the database — rotate it immediately if compromised.
-- **Secrets hygiene.** `.env` is gitignored; `.env.example` is complete; no keys are committed.
+- **Secrets hygiene.** `.env` is gitignored; `.env.example` is complete; no keys are committed. `.appwriteignore` excludes `.env*` and local artifacts from Appwrite code deployments.
 
 ---
 
@@ -326,10 +343,10 @@ See `docs/decisions.md` for short ADRs. The main honest trade-offs:
 - **Conflict UX is an alert, not a merge UI.** Stale edits are rejected and explained; there is no inline diff or one-tap reload-and-reapply.
 - **No percentage/weighted splits.** Only equal and exact-amount splits.
 - **No drag-and-drop reordering.** Stops move with accessible up/down buttons.
-- **No skeleton loaders or optimistic UI.** Pages render after the server load; Save buttons disable while submitting.
+- **Lightweight loading UI, no optimistic writes.** Navigation shows a progress bar/skeleton; server mutations still render after confirmation and Save buttons disable while submitting.
 - **No PWA/offline queue, maps, receipt photos, PDF export or LLM features.** Print stylesheet, UPI, QR, WhatsApp text and copy are implemented instead.
 - **Free-tier behaviour.** Appwrite Cloud may cold-start or pause on a free plan. `/api/health` makes the backend state visible; the demo creates a fresh trip per visitor rather than relying on one shared seed.
-- **Demo dates move.** The canonical Rajasthan story is cloned relative to today so the trip is always active; the amounts and settlement are unchanged.
+- **Demo dates move.** The canonical Rajasthan story is cloned relative to the current date (trip window stays around today) so the demo is always active; the amounts and settlement are unchanged.
 - **Guest data expires.** Guest sessions last seven days on that browser; creating an account is the way to keep trips.
 
 ---
