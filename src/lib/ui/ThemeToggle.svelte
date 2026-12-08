@@ -44,8 +44,8 @@
 	.theme-toggle {
 		display: inline-grid;
 		place-items: center;
-		width: 38px;
-		height: 38px;
+		width: 44px;
+		height: 44px;
 		border: 1px solid var(--line);
 		border-radius: 12px;
 		background: var(--surf);

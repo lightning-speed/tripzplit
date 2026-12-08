@@ -445,24 +445,37 @@
 
 		.mobile-dots {
 			display: flex;
-			gap: 5px;
+			gap: 2px;
 		}
 
 		.mobile-dots button {
-			width: 18px;
-			height: 6px;
+			width: 28px;
+			height: 28px;
 			padding: 0;
 			border: 0;
 			border-radius: 999px;
-			background: var(--line);
+			background: transparent;
 			cursor: pointer;
+			position: relative;
+		}
+
+		.mobile-dots button::before {
+			content: '';
+			position: absolute;
+			left: 50%;
+			top: 50%;
+			width: 10px;
+			height: 10px;
+			transform: translate(-50%, -50%);
+			border-radius: 999px;
+			background: var(--line);
 			transition:
 				width 0.25s var(--e),
 				background 0.25s var(--e);
 		}
 
-		.mobile-dots button.active {
-			width: 30px;
+		.mobile-dots button.active::before {
+			width: 18px;
 			background: var(--acc);
 		}
 	}

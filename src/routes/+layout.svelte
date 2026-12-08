@@ -260,7 +260,10 @@
 	.footer-links a {
 		color: var(--t2);
 		text-decoration: none;
-		padding: 6px 0;
+		padding: 12px 4px;
+		min-height: 44px;
+		display: inline-flex;
+		align-items: center;
 	}
 
 	.footer-links a:hover {
@@ -310,8 +313,8 @@
 			display: inline-grid;
 			place-content: center;
 			gap: 4px;
-			width: 40px;
-			height: 40px;
+			width: 44px;
+			height: 44px;
 			margin-left: auto;
 			padding: 0;
 			border: 1px solid var(--line);
