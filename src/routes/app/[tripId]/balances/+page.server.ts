@@ -1,4 +1,3 @@
-import QRCode from 'qrcode';
 import { todayInTimeZone } from '#lib/domain/dates';
 import { minorToInput } from '#lib/domain/money';
 import { failure, FormError, flashAndRedirect, readForm } from '#lib/server/form';
@@ -6,38 +5,18 @@ import { requireUserForPage } from '#lib/server/guards';
 import { newRowId } from '#lib/server/ids';
 import { createExpense } from '#lib/server/services/expenses';
 import { closeTrip, getTripWorkspace } from '#lib/server/services/trips';
+import { buildSettlementLinks } from '#lib/server/settlement-links';
 import { getStore } from '#lib/server/store';
-import { upiUri } from '#lib/ui/upi';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, params, url }) => {
 	const user = requireUserForPage(locals, url);
 	const workspace = await getTripWorkspace(getStore(), params.tripId, user);
-	const qrCodes: Record<string, string> = {};
-	const upiLinks: Record<string, string> = {};
-
-	await Promise.all(
-		workspace.analysis.settlement.transfers.map(async (transfer) => {
-			const payee = workspace.members.find((member) => member.id === transfer.to);
-			const uri = upiUri({
-				payeeVpa: payee?.upiId ?? null,
-				payeeName: payee?.displayName ?? 'Traveller',
-				amountMinor: transfer.amount,
-				currency: workspace.trip.baseCurrency,
-				note: workspace.trip.name
-			});
-			if (!uri) return;
-			const key = `${transfer.from}:${transfer.to}`;
-			upiLinks[key] = uri;
-			qrCodes[key] = await QRCode.toString(uri, {
-				type: 'svg',
-				margin: 1,
-				width: 176,
-				color: { dark: '#241f3d', light: '#ffffff' }
-			});
-		})
+	const { qrCodes, upiLinks } = await buildSettlementLinks(
+		workspace.trip,
+		workspace.members,
+		workspace.analysis.settlement.transfers
 	);
-
 	return { workspace, qrCodes, upiLinks };
 };
 
