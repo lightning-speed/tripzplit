@@ -70,8 +70,17 @@ export async function createDemoTrip(store: DataStore, user: SessionUser): Promi
 		try {
 			return await store.transaction(async (tx) => {
 				const timezone = TRIP.timezone;
-				const demoStart = addDays(todayInTimeZone(timezone), -3);
+				const today = todayInTimeZone(timezone);
+				// Keep "today" as Day 4 (Neha joins / scooter day) so the demo is
+				// mid-trip right now, with past and upcoming days on both sides.
+				const demoStart = addDays(today, -3);
 				const now = nowIso();
+				const nowLocalTime = new Intl.DateTimeFormat('en-GB', {
+					timeZone: timezone,
+					hour: '2-digit',
+					minute: '2-digit',
+					hourCycle: 'h23'
+				}).format(new Date());
 				const tripId = newRowId('tr');
 				const code = generateJoinCode();
 				const nonce = newRowId('dm');
@@ -111,7 +120,7 @@ export async function createDemoTrip(store: DataStore, user: SessionUser): Promi
 					const isFirst = source.id === MEMBERS[0].id;
 					const joinedAt =
 						source.id === 'm-neha'
-							? localDateTimeToUtc(addDays(demoStart, 3), '10:00', timezone)
+							? localDateTimeToUtc(addDays(demoStart, 3), nowLocalTime, timezone)
 							: `${addDays(demoStart, -11)}T04:30:00.000Z`;
 					return {
 						id: mapMember(source.id),

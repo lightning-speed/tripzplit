@@ -12,21 +12,23 @@ The demo clones the verified Rajasthan scenario for each visitor and makes the v
 
 ## Screenshots
 
-| Landing                                    | Trip overview                                                                            |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| ![Landing page](docs/screenshots/home.png) | ![Trip overview with route, balances and settlement](docs/screenshots/trip-overview.png) |
+### Trip overview
 
-| Route planner                                | Expenses                                                    |
-| -------------------------------------------- | ----------------------------------------------------------- |
-| ![Route planner](docs/screenshots/route.png) | ![Expense list and add form](docs/screenshots/expenses.png) |
+Route, live balances, and the next settlement at a glance.
 
-| Analysis and settlement                                      | Members                                                              |
-| ------------------------------------------------------------ | -------------------------------------------------------------------- |
-| ![Charts and settlement plan](docs/screenshots/analysis.png) | ![Members, invite link and group code](docs/screenshots/members.png) |
+![Trip overview showing route, balances, and settlement summary](docs/screenshots/trip-overview.png)
 
-| Phone home                                               | Phone overview                                            |
-| -------------------------------------------------------- | --------------------------------------------------------- |
-| ![Mobile landing page](docs/screenshots/home-mobile.png) | ![Mobile trip overview](docs/screenshots/trip-mobile.png) |
+### Add an expense in a few taps
+
+Pick the payer, split equally or by exact amounts, and see who is included.
+
+![Expense entry with split options](docs/screenshots/expenses.png)
+
+### Settlement and analysis
+
+Category/day charts plus a clear "who pays whom" plan with fewer payments.
+
+![Analysis charts and settlement plan](docs/screenshots/analysis.png)
 
 ---
 

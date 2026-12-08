@@ -1,10 +1,11 @@
 <script lang="ts">
 	import '../app.css';
-	import { page } from '$app/state';
+	import { page, navigating } from '$app/state';
 	import Doodles from '#lib/ui/Doodles.svelte';
 	import Flash from '#lib/ui/Flash.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Logo from '#lib/ui/Logo.svelte';
+	import PageSkeleton from '#lib/ui/PageSkeleton.svelte';
 	import ThemeToggle from '#lib/ui/ThemeToggle.svelte';
 	import Avatar from '#lib/ui/Avatar.svelte';
 	import type { LayoutProps } from './$types';
@@ -14,6 +15,25 @@
 	const onApp = $derived(page.url.pathname.startsWith('/app'));
 	let menuOpen = $state(false);
 	let lastPath = '';
+
+	const skeletonKind = $derived.by(() => {
+		const to = navigating.to?.url.pathname ?? '';
+		if (!to) return 'dashboard' as const;
+		if (to === '/app') return 'dashboard' as const;
+		if (
+			to === '/app/new' ||
+			to.startsWith('/app/settings') ||
+			to.startsWith('/login') ||
+			to.startsWith('/signup') ||
+			to.startsWith('/join')
+		) {
+			return 'form' as const;
+		}
+		if (/^\/app\/[^/]+$/.test(to) || to.includes('/analysis') || to.includes('/balances')) {
+			return 'trip' as const;
+		}
+		return 'list' as const;
+	});
 
 	$effect(() => {
 		const pathname = page.url.pathname;
@@ -124,8 +144,16 @@
 	</div>
 </header>
 
+{#if navigating.to}
+	<div class="nav-progress" aria-hidden="true"><span class="nav-progress-bar"></span></div>
+{/if}
+
 <main id="main" class:has-app-shell={onApp}>
-	{@render children()}
+	{#if navigating.to}
+		<PageSkeleton kind={skeletonKind} />
+	{:else}
+		{@render children()}
+	{/if}
 </main>
 
 {#if !onApp}

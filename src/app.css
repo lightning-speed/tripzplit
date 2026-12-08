@@ -1017,3 +1017,66 @@ details.disclosure[open] summary {
 		text-decoration: none !important;
 	}
 }
+
+/* Skeleton loading */
+.skel {
+	display: block;
+	background: linear-gradient(
+		90deg,
+		color-mix(in srgb, var(--line) 72%, var(--surf)) 25%,
+		color-mix(in srgb, var(--hov) 92%, var(--surf)) 37%,
+		color-mix(in srgb, var(--line) 72%, var(--surf)) 63%
+	);
+	background-size: 400% 100%;
+	animation: skel-shimmer 1.25s ease infinite;
+}
+
+@keyframes skel-shimmer {
+	0% {
+		background-position: 100% 0;
+	}
+	100% {
+		background-position: 0 0;
+	}
+}
+
+.nav-progress {
+	position: fixed;
+	top: env(safe-area-inset-top);
+	left: 0;
+	right: 0;
+	height: 3px;
+	z-index: 120;
+	background: color-mix(in srgb, var(--acc) 10%, transparent);
+	overflow: hidden;
+}
+
+.nav-progress-bar {
+	display: block;
+	width: 38%;
+	height: 100%;
+	border-radius: 999px;
+	background: linear-gradient(90deg, transparent, var(--acc), var(--acc2));
+	animation: nav-progress 1s ease infinite;
+}
+
+@keyframes nav-progress {
+	0% {
+		transform: translateX(-120%);
+	}
+	100% {
+		transform: translateX(320%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.skel {
+		animation: none;
+	}
+	.nav-progress-bar {
+		animation: none;
+		width: 100%;
+		opacity: 0.45;
+		transform: none;
+	}
+}
