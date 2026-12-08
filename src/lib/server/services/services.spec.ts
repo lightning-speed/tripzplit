@@ -112,11 +112,12 @@ describe('joining and leaving', () => {
 			code: 'RAJXKMPW',
 			displayName: 'Sam'
 		});
-		expect(member.displayName).toBe('Sam');
+		// Trip display name follows the profile name (source of truth).
+		expect(member.displayName).toBe('Outsider');
 		const again = await joinTrip(store, OUTSIDER_USER, { code: 'RAJXKMPW' });
 		expect(again.member.id).toBe(member.id);
 		const activity = await store.activity.listByTrip(TRIP_ID);
-		expect(activity.some((entry) => entry.summary.includes('Sam joined'))).toBe(true);
+		expect(activity.some((entry) => entry.summary.includes('Outsider joined'))).toBe(true);
 	});
 
 	it('rejects a bad code and a closed trip', async () => {

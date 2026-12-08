@@ -76,6 +76,8 @@ export async function createTrip(
 			return await store.transaction(async (tx) => {
 				const code = await freshJoinCode(tx);
 				const now = nowIso();
+				const profile = await ensureProfile(tx, user);
+				const memberName = profile.displayName || displayNameFor(user);
 				const tripId = newRowId('tr');
 				const trip: Trip = {
 					id: tripId,
@@ -106,7 +108,7 @@ export async function createTrip(
 					id: newRowId('me'),
 					tripId,
 					userId: user.id,
-					displayName: displayNameFor(user),
+					displayName: memberName,
 					upiId: null,
 					role: 'admin',
 					joinedAt: now,
@@ -150,10 +152,11 @@ export async function createTrip(
 				await recordActivity(tx, {
 					tripId,
 					actor: user,
+					actorName: memberName,
 					action: 'trip.create',
 					entity: 'trip',
 					entityId: tripId,
-					summary: `${displayNameFor(user)} created “${trip.name}”`,
+					summary: `${memberName} created “${trip.name}”`,
 					after: {
 						name: trip.name,
 						origin: trip.origin,
@@ -301,9 +304,10 @@ export async function joinTrip(
 	if (existing) return { trip: found, member: existing };
 
 	const profile = await ensureProfile(store, user);
+	// Profile name is the source of truth so trip membership stays consistent.
 	const displayName = (
+		profile.displayName?.trim() ||
 		input.displayName?.trim() ||
-		profile.displayName ||
 		displayNameFor(user)
 	).slice(0, 60);
 
