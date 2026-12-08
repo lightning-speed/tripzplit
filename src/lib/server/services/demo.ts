@@ -1,6 +1,7 @@
 import {
 	addDays,
 	dateOnlyToUTCDate,
+	diffLocalMinutes,
 	localDateTimeToUtc,
 	nowIso,
 	todayInTimeZone
@@ -71,9 +72,9 @@ export async function createDemoTrip(store: DataStore, user: SessionUser): Promi
 			return await store.transaction(async (tx) => {
 				const timezone = TRIP.timezone;
 				const today = todayInTimeZone(timezone);
-				// Keep "today" as Day 4 (Neha joins / scooter day) so the demo is
-				// mid-trip right now, with past and upcoming days on both sides.
-				const demoStart = addDays(today, -3);
+				// Keep the demo window around the current date: -2..+2 days.
+				const demoStart = addDays(today, -2);
+				const demoEnd = addDays(today, 2);
 				const now = nowIso();
 				const nowLocalTime = new Intl.DateTimeFormat('en-GB', {
 					timeZone: timezone,
@@ -97,7 +98,7 @@ export async function createDemoTrip(store: DataStore, user: SessionUser): Promi
 					origin: TRIP.origin,
 					destination: TRIP.destination,
 					startDate: demoStart,
-					endDate: addDays(demoStart, 5),
+					endDate: demoEnd,
 					baseCurrency: TRIP.baseCurrency,
 					timezone,
 					joinCode: code,
@@ -139,20 +140,31 @@ export async function createDemoTrip(store: DataStore, user: SessionUser): Promi
 				for (const member of members) await tx.members.create(member);
 
 				const [firstPosition] = initialPositions();
-				const stops: Stop[] = STOPS.map((source) => ({
-					id: newRowId('st'),
-					tripId,
-					name: source.name,
-					position: source.position || firstPosition,
-					arriveAt: source.arriveAt ? shiftLocal(source.arriveAt, demoStart) : null,
-					departAt: source.departAt ? shiftLocal(source.departAt, demoStart) : null,
-					stayMinutes: source.stayMinutes,
-					notes: source.notes,
-					modeToNext: source.modeToNext,
-					version: 1,
-					createdAt: now,
-					updatedAt: now
-				}));
+				const stops: Stop[] = STOPS.map((source) => {
+					let arriveAt = source.arriveAt ? shiftLocal(source.arriveAt, demoStart) : null;
+					let departAt = source.departAt ? shiftLocal(source.departAt, demoStart) : null;
+					// Keep the demo inside the -2/+2 day window.
+					if (arriveAt && arriveAt.slice(0, 10) > demoEnd) arriveAt = `${demoEnd}T${arriveAt.slice(11, 16)}`;
+					if (departAt && departAt.slice(0, 10) > demoEnd) departAt = `${demoEnd}T${departAt.slice(11, 16)}`;
+					const stayMinutes =
+						arriveAt && departAt
+							? Math.max(0, diffLocalMinutes(arriveAt, departAt))
+							: source.stayMinutes;
+					return {
+						id: newRowId('st'),
+						tripId,
+						name: source.name,
+						position: source.position || firstPosition,
+						arriveAt,
+						departAt,
+						stayMinutes,
+						notes: source.notes,
+						modeToNext: source.modeToNext,
+						version: 1,
+						createdAt: now,
+						updatedAt: now
+					};
+				});
 				for (const stop of stops) await tx.stops.create(stop);
 
 				const expenses: Expense[] = EXPENSES.map((source, index) => ({

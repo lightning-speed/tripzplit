@@ -216,7 +216,7 @@ export const STOPS: Stop[] = [
 		position: 'a3',
 		arriveAt: '2026-12-04T20:00',
 		departAt: '2026-12-06T18:00',
-		stayMinutes: 2880,
+		stayMinutes: 2760,
 		notes: null,
 		modeToNext: null,
 		version: 1,
